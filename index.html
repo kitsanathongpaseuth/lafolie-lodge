@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>La Folie Lodge — Don Daeng Island, Laos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#F5F0E8;--cream-dark:#EDE7DA;
+  --green:#082c20;--green-mid:#0d3d2b;--green-light:#14503a;
+  --sand:#C8B99A;--sand-light:#DDD0B8;--muted:#7A7368;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--green);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;opacity:0;transition:opacity 0.45s ease;}
+.page.active{display:block;opacity:1;}
+.page.fade-in{animation:pageIn 0.45s ease forwards;}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3.5rem;background:rgba(245,240,232,0.94);backdrop-filter:blur(14px);border-bottom:0.5px solid rgba(8,44,32,0.1);}
+.nav-links{display:flex;gap:2.2rem;}
+.nav-links a{font-size:10px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:var(--green);text-decoration:none;opacity:0.6;transition:opacity 0.2s;cursor:pointer;}
+.nav-links a:hover,.nav-links a.active{opacity:1;}
+.nav-logo{font-family:var(--serif);font-size:1.05rem;font-weight:400;letter-spacing:0.06em;text-align:center;line-height:1.25;position:absolute;left:50%;transform:translateX(-50%);cursor:pointer;}
+.nav-logo span{display:block;font-family:var(--sans);font-size:7.5px;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);margin-top:3px;font-weight:300;}
+.nav-right{display:flex;align-items:center;gap:2rem;}
+.nav-book{font-family:var(--sans);font-size:9.5px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;padding:9px 22px;border:0.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;transition:all 0.25s;}
+.nav-book:hover{background:var(--green);color:var(--cream);}
+
+/* ── HERO ── */
+.hero{height:100vh;min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6rem;text-align:center;color:var(--cream);position:relative;background-size:cover;background-position:center;}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,44,32,0.08) 0%,rgba(8,44,32,0.52) 100%);}
+.hero>*{position:relative;z-index:1;}
+.hero-eyebrow{font-size:9px;font-weight:300;letter-spacing:0.35em;text-transform:uppercase;opacity:0.75;margin-bottom:1.4rem;}
+.hero-title{font-family:var(--serif);font-size:clamp(3rem,7vw,5.8rem);font-weight:300;line-height:1.02;margin-bottom:1.6rem;}
+.hero-title em{font-style:italic;}
+.hero-sub{font-size:10px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;opacity:0.65;margin-bottom:2.8rem;}
+.hero-cta{display:flex;gap:1rem;}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:8.5px;letter-spacing:0.3em;text-transform:uppercase;opacity:0.45;display:flex;align-items:center;gap:10px;}
+.hero-scroll::before,.hero-scroll::after{content:'';width:28px;height:0.5px;background:var(--cream);}
+.btn-light{font-family:var(--sans);font-size:9.5px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;padding:12px 30px;border:0.5px solid rgba(245,240,232,0.6);background:transparent;color:var(--cream);cursor:pointer;text-decoration:none;transition:all 0.25s;}
+.btn-light:hover{background:rgba(245,240,232,0.12);border-color:var(--cream);}
+.btn-solid{font-family:var(--sans);font-size:9.5px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;padding:12px 30px;border:0.5px solid var(--cream);background:var(--cream);color:var(--green);cursor:pointer;text-decoration:none;transition:all 0.25s;}
+.btn-solid:hover{background:transparent;color:var(--cream);}
+.btn-green{font-family:var(--sans);font-size:9.5px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;padding:12px 30px;border:0.5px solid var(--green);background:var(--green);color:var(--cream);cursor:pointer;text-decoration:none;transition:all 0.25s;display:inline-block;}
+.btn-green:hover{background:var(--green-mid);}
+.btn-outline{font-family:var(--sans);font-size:9.5px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;padding:11px 28px;border:0.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;text-decoration:none;transition:all 0.25s;display:inline-block;}
+.btn-outline:hover{background:var(--green);color:var(--cream);}
+
+/* ── BOOKING BAR ── */
+.booking-wrap{background:var(--cream);border-bottom:0.5px solid rgba(8,44,32,0.1);position:relative;z-index:300;}
+.booking-bar{display:flex;align-items:stretch;}
+.booking-field{flex:1;padding:1.15rem 2rem;position:relative;border-right:0.5px solid rgba(8,44,32,0.1);cursor:pointer;transition:background 0.2s;user-select:none;}
+.booking-field:hover{background:rgba(8,44,32,0.025);}
+.booking-field.active{background:rgba(8,44,32,0.04);}
+.booking-field label{display:block;font-size:7.5px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;pointer-events:none;}
+.field-value{font-size:13px;font-weight:300;color:var(--muted);pointer-events:none;transition:color 0.2s;}
+.field-value.filled{color:var(--green);}
+.field-underline{position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);}
+.booking-field.active .field-underline{transform:scaleX(1);}
+.booking-drawer{overflow:hidden;max-height:0;transition:max-height 0.45s cubic-bezier(0.4,0,0.2,1),opacity 0.35s ease;opacity:0;border-top:0.5px solid transparent;background:var(--cream);}
+.booking-drawer.open{max-height:420px;opacity:1;border-top-color:rgba(8,44,32,0.08);}
+.drawer-inner{padding:2.5rem 3.5rem 1.5rem;display:none;}
+.booking-drawer.open .drawer-inner{display:block;}
+.drawer-dates{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.drawer-section-label{font-size:8px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem;}
+.cal-months{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.cal-month-name{font-family:var(--serif);font-size:1rem;font-weight:300;letter-spacing:0.04em;}
+.cal-nav{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:2px 8px;transition:color 0.2s;line-height:1;}
+.cal-nav:hover{color:var(--green);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cal-day-name{font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding:4px 0 8px;}
+.cal-day{font-size:12.5px;font-weight:300;text-align:center;padding:7px 4px;cursor:pointer;line-height:1;transition:background 0.15s,color 0.15s;}
+.cal-day:hover:not(.disabled):not(.other-month){background:rgba(8,44,32,0.07);}
+.cal-day.selected{background:var(--green);color:var(--cream);}
+.cal-day.in-range{background:rgba(8,44,32,0.06);}
+.cal-day.other-month{opacity:0.2;pointer-events:none;}
+.cal-day.disabled{opacity:0.18;cursor:not-allowed;pointer-events:none;}
+.drawer-guests{max-width:520px;}
+.guest-row{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0;border-bottom:0.5px solid rgba(8,44,32,0.07);}
+.guest-row:last-child{border-bottom:none;}
+.guest-label{font-size:14px;font-weight:300;}
+.guest-sub{font-size:10px;color:var(--muted);margin-top:2px;}
+.guest-controls{display:flex;align-items:center;gap:16px;}
+.guest-btn{width:30px;height:30px;border:0.5px solid rgba(8,44,32,0.2);background:transparent;cursor:pointer;font-size:16px;font-weight:200;display:flex;align-items:center;justify-content:center;color:var(--green);transition:all 0.18s;font-family:var(--sans);}
+.guest-btn:hover:not(:disabled){background:var(--green);color:var(--cream);border-color:var(--green);}
+.guest-btn:disabled{opacity:0.16;cursor:not-allowed;}
+.guest-count{font-family:var(--serif);font-size:1.3rem;font-weight:300;min-width:24px;text-align:center;}
+.drawer-rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(8,44,32,0.08);}
+.room-opt{background:var(--cream);padding:1.4rem 1.2rem;cursor:pointer;transition:background 0.2s;position:relative;}
+.room-opt:hover{background:var(--cream-dark);}
+.room-opt.selected{background:var(--green);color:var(--cream);}
+.room-opt-name{font-family:var(--serif);font-size:0.95rem;font-weight:300;line-height:1.35;margin-bottom:5px;}
+.room-opt-sub{font-size:8.5px;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+.room-opt.selected .room-opt-sub{color:var(--sand);}
+.room-opt-tick{position:absolute;top:10px;right:12px;font-size:9px;opacity:0;transition:opacity 0.15s;}
+.room-opt.selected .room-opt-tick{opacity:1;}
+.drawer-close-row{display:flex;justify-content:flex-end;align-items:center;padding:1rem 3.5rem 1.5rem;gap:1.5rem;}
+.drawer-done{font-size:9px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;background:var(--green);color:var(--cream);border:none;padding:10px 28px;cursor:pointer;font-family:var(--sans);transition:background 0.2s;}
+.drawer-done:hover{background:var(--green-mid);}
+.drawer-clear{font-size:9px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;background:none;border:none;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:color 0.2s;text-decoration:underline;text-underline-offset:3px;}
+.drawer-clear:hover{color:var(--green);}
+.booking-btn{padding:0 3.5rem;background:var(--green);color:var(--cream);border:none;font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;transition:background 0.25s;white-space:nowrap;}
+.booking-btn:hover{background:var(--green-mid);}
+
+/* ── SECTION BASE ── */
+section{padding:7rem 3.5rem;}
+.page-hero-small{height:55vh;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--cream);position:relative;background-size:cover;background-position:center;margin-top:65px;}
+.page-hero-small::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,44,32,0.15) 0%,rgba(8,44,32,0.55) 100%);}
+.page-hero-small>*{position:relative;z-index:1;}
+.s-label{font-size:8.5px;font-weight:300;letter-spacing:0.32em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem;}
+.s-heading{font-family:var(--serif);font-size:clamp(2rem,4vw,3.4rem);font-weight:300;line-height:1.18;}
+.s-heading em{font-style:italic;}
+.s-body{font-size:14px;line-height:2;color:var(--muted);margin-top:1.5rem;max-width:560px;}
+
+/* ── HOMEPAGE ── */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;}
+.intro-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:3rem;background:rgba(8,44,32,0.08);}
+.stat{background:var(--cream);padding:1.6rem 1.4rem;}
+.stat-num{font-family:var(--serif);font-size:2.4rem;font-weight:300;line-height:1;}
+.stat-lbl{font-size:9px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+.intro-img{height:560px;background-size:cover;background-position:center;position:relative;}
+.intro-img::after{content:'TripAdvisor Winner 2025';position:absolute;bottom:1.5rem;right:1.5rem;background:var(--cream);color:var(--green);font-family:var(--sans);font-size:8px;letter-spacing:0.2em;text-transform:uppercase;padding:8px 14px;}
+.awards-bar{padding:2rem 3.5rem;border-top:0.5px solid rgba(8,44,32,0.08);border-bottom:0.5px solid rgba(8,44,32,0.08);display:flex;align-items:center;justify-content:center;gap:4rem;}
+.award-item{font-size:9px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);text-align:center;}
+.award-item strong{display:block;font-family:var(--serif);font-size:1rem;font-weight:400;letter-spacing:0.02em;color:var(--green);text-transform:none;margin-bottom:3px;}
+.award-sep{width:0.5px;height:32px;background:rgba(8,44,32,0.15);}
+
+/* ── ROOMS ── */
+.rooms-section{background:var(--green);color:var(--cream);padding:6rem 3.5rem;}
+.rooms-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3.5rem;}
+.link-sand{font-size:9.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--sand);text-decoration:none;border-bottom:0.5px solid rgba(200,185,154,0.5);padding-bottom:2px;cursor:pointer;transition:border-color 0.2s;}
+.link-sand:hover{border-color:var(--sand);}
+.rooms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,0.06);}
+.room-card{background:var(--green);cursor:pointer;}
+.room-img-wrap{height:300px;overflow:hidden;position:relative;}
+.room-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;}
+.room-card:hover .room-img-wrap img{transform:scale(1.04);}
+.room-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(4,20,12,0.65) 100%);}
+.room-info{padding:1.6rem 1.4rem;}
+.room-name{font-family:var(--serif);font-size:1.25rem;font-weight:300;color:var(--cream);margin-bottom:0.6rem;line-height:1.2;}
+.room-name em{font-style:italic;}
+.room-specs{display:flex;gap:0.6rem;flex-wrap:wrap;font-size:9px;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;color:var(--sand);opacity:0.8;}
+.room-explore{display:inline-block;margin-top:1.2rem;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream);text-decoration:none;opacity:0.45;border-bottom:0.5px solid rgba(200,185,154,0.25);padding-bottom:2px;transition:opacity 0.2s;cursor:pointer;}
+.room-card:hover .room-explore{opacity:0.9;}
+
+/* Room detail */
+.room-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.room-detail-imgs{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.room-detail-imgs img{width:100%;height:220px;object-fit:cover;}
+.room-detail-imgs img:first-child{grid-column:1/-1;height:320px;}
+.room-amenities{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem 2rem;margin-top:2rem;}
+.amenity{font-size:11px;font-weight:300;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.amenity::before{content:'';width:4px;height:4px;background:var(--sand);border-radius:50%;flex-shrink:0;}
+.room-price-box{margin-top:2rem;padding:1.5rem;border:0.5px solid rgba(8,44,32,0.12);}
+.room-price-num{font-family:var(--serif);font-size:2rem;font-weight:300;}
+.room-price-lbl{font-size:9px;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-top:3px;}
+
+/* ── EXP SPLIT ── */
+.exp-section{display:grid;grid-template-columns:1fr 1fr;}
+.exp-img{min-height:620px;background-size:cover;background-position:center;}
+.exp-content{padding:5.5rem 5rem;display:flex;flex-direction:column;justify-content:center;}
+.exp-list{margin-top:2.5rem;}
+.exp-item{padding:1.1rem 0;border-bottom:0.5px solid rgba(8,44,32,0.09);display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:padding 0.2s;}
+.exp-item:first-child{border-top:0.5px solid rgba(8,44,32,0.09);}
+.exp-item:hover{padding-left:6px;}
+.exp-name{font-family:var(--serif);font-size:1.05rem;font-weight:400;}
+.exp-tag{font-size:8.5px;font-weight:300;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);}
+.exp-arrow{font-size:11px;color:var(--sand);opacity:0;transition:opacity 0.2s;}
+.exp-item:hover .exp-arrow{opacity:1;}
+
+/* ── PACKAGES ── */
+.packages-section{background:var(--cream-dark);}
+.packages-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;}
+.packages-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(8,44,32,0.08);}
+.pkg-card{background:var(--cream-dark);padding:2.2rem 1.8rem;transition:background 0.25s;cursor:pointer;}
+.pkg-card:hover{background:var(--cream);}
+.pkg-tag{font-size:8px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;}
+.pkg-name{font-family:var(--serif);font-size:1.3rem;font-weight:300;line-height:1.3;margin-bottom:1rem;}
+.pkg-name em{font-style:italic;}
+.pkg-desc{font-size:13px;line-height:1.8;color:var(--muted);}
+.pkg-link{display:inline-block;margin-top:1.5rem;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--green);text-decoration:none;border-bottom:0.5px solid rgba(8,44,32,0.3);padding-bottom:2px;}
+
+/* ── REVIEWS ── */
+.reviews-header{text-align:center;margin-bottom:4rem;}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;}
+.review-card{padding:2.2rem;border:0.5px solid rgba(8,44,32,0.1);}
+.review-source{font-size:8.5px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;}
+.review-source::before{content:'';width:20px;height:0.5px;background:var(--muted);display:block;}
+.review-title{font-family:var(--serif);font-size:1.15rem;font-style:italic;font-weight:300;margin-bottom:1rem;line-height:1.45;}
+.review-text{font-size:12.5px;line-height:1.85;color:var(--muted);}
+.review-author{margin-top:1.5rem;font-size:9px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;}
+
+/* ── ECO ── */
+.eco-section{background:var(--green-mid);color:var(--cream);display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:center;padding:6rem 3.5rem;}
+.eco-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,0.05);}
+.eco-proj{background:var(--green-mid);padding:2rem 1.5rem;}
+.eco-num{font-family:var(--serif);font-size:2.6rem;font-weight:300;color:var(--sand);line-height:1;}
+.eco-lbl{font-size:9px;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-top:0.6rem;}
+
+/* ── CTA SECTION ── */
+.cta-section{height:420px;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--cream);padding:3rem;position:relative;}
+.cta-section::before{content:'';position:absolute;inset:0;background:rgba(8,44,32,0.5);}
+.cta-section>*{position:relative;z-index:1;}
+
+/* ── FOOTER ── */
+footer{padding:4rem 3.5rem 2rem;border-top:0.5px solid rgba(8,44,32,0.1);display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;}
+.footer-brand{font-family:var(--serif);font-size:1.2rem;font-weight:300;line-height:1.3;}
+.footer-brand span{display:block;font-family:var(--sans);font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:300;}
+.footer-col h4{font-size:8.5px;font-weight:300;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;}
+.footer-col a{display:block;font-size:12.5px;color:var(--green);text-decoration:none;margin-bottom:0.55rem;opacity:0.55;font-weight:300;transition:opacity 0.2s;cursor:pointer;}
+.footer-col a:hover{opacity:1;}
+.footer-bottom{padding:1.5rem 3.5rem;border-top:0.5px solid rgba(8,44,32,0.08);display:flex;justify-content:space-between;font-size:10px;font-weight:300;color:var(--muted);letter-spacing:0.1em;}
+
+/* ── DINE ── */
+.dine-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(8,44,32,0.08);margin-top:4rem;}
+.dine-card{background:var(--cream);padding:0;overflow:hidden;}
+.dine-card-img{height:280px;background-size:cover;background-position:center;position:relative;overflow:hidden;}
+.dine-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.dine-card:hover .dine-card-img img{transform:scale(1.04);}
+.dine-card-body{padding:2rem;}
+.dine-card-tag{font-size:8px;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;}
+.dine-card-title{font-family:var(--serif);font-size:1.4rem;font-weight:300;margin-bottom:0.8rem;}
+.dine-card-title em{font-style:italic;}
+.dine-card-desc{font-size:13px;line-height:1.85;color:var(--muted);}
+.dine-hours{margin-top:2.5rem;padding:2.5rem 3.5rem;background:var(--green);color:var(--cream);display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.dine-hour-item .dine-hour-label{font-size:8px;letter-spacing:0.25em;text-transform:uppercase;color:var(--sand);margin-bottom:0.5rem;}
+.dine-hour-item .dine-hour-time{font-family:var(--serif);font-size:1.2rem;font-weight:300;}
+
+/* ── RELAX ── */
+.relax-split{display:grid;grid-template-columns:1fr 1fr;}
+.relax-img{min-height:500px;background-size:cover;background-position:center;}
+.relax-content{padding:5rem 4.5rem;display:flex;flex-direction:column;justify-content:center;}
+.relax-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(8,44,32,0.08);margin-top:4rem;}
+.relax-card{background:var(--cream);padding:2.5rem 2rem;text-align:center;cursor:pointer;transition:background 0.2s;}
+.relax-card:hover{background:var(--cream-dark);}
+.relax-icon{font-size:1.8rem;margin-bottom:1.2rem;opacity:0.7;}
+.relax-card-title{font-family:var(--serif);font-size:1.2rem;font-weight:300;margin-bottom:0.6rem;}
+.relax-card-desc{font-size:12px;color:var(--muted);line-height:1.8;}
+
+/* ── EXPERIENCE ── */
+.exp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(8,44,32,0.08);}
+.exp-card{background:var(--cream);overflow:hidden;cursor:pointer;}
+.exp-card-img{height:240px;background-size:cover;background-position:center;overflow:hidden;}
+.exp-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.exp-card:hover .exp-card-img img{transform:scale(1.05);}
+.exp-card-body{padding:1.8rem;}
+.exp-card-tag{font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;}
+.exp-card-title{font-family:var(--serif);font-size:1.15rem;font-weight:300;margin-bottom:0.5rem;}
+.exp-card-desc{font-size:12px;color:var(--muted);line-height:1.8;}
+
+/* ── GALLERY ── */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+.gallery-item{overflow:hidden;cursor:pointer;position:relative;}
+.gallery-item.tall{grid-row:span 2;}
+.gallery-item.wide{grid-column:span 2;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;display:block;}
+.gallery-item:hover img{transform:scale(1.04);}
+.gallery-item::after{content:'';position:absolute;inset:0;background:rgba(8,44,32,0);transition:background 0.3s;}
+.gallery-item:hover::after{background:rgba(8,44,32,0.12);}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+.contact-info-block{margin-bottom:2.5rem;}
+.contact-info-label{font-size:8px;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;}
+.contact-info-val{font-size:14px;font-weight:300;line-height:1.8;}
+.contact-form{display:flex;flex-direction:column;gap:1.5rem;}
+.contact-field{display:flex;flex-direction:column;gap:6px;}
+.contact-field label{font-size:8px;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);}
+.contact-field input,.contact-field textarea,.contact-field select{border:none;border-bottom:0.5px solid rgba(8,44,32,0.2);background:transparent;font-family:var(--sans);font-size:13px;font-weight:300;color:var(--green);padding:8px 0;outline:none;transition:border-color 0.2s;width:100%;}
+.contact-field input:focus,.contact-field textarea:focus{border-bottom-color:var(--green);}
+.contact-field textarea{resize:none;height:100px;}
+.map-placeholder{height:280px;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;margin-top:3rem;border:0.5px solid rgba(8,44,32,0.08);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(8,44,32,0.55);backdrop-filter:blur(4px);align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--cream);width:92%;max-width:860px;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn 0.35s cubic-bezier(0.4,0,0.2,1);}
+@keyframes modalIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:1.8rem 2.5rem;border-bottom:0.5px solid rgba(8,44,32,0.1);position:sticky;top:0;background:var(--cream);z-index:10;}
+.modal-title{font-family:var(--serif);font-size:1.4rem;font-weight:300;}
+.modal-title em{font-style:italic;}
+.modal-close{background:none;border:none;cursor:pointer;font-size:18px;color:var(--muted);transition:color 0.2s;line-height:1;padding:4px;}
+.modal-close:hover{color:var(--green);}
+.modal-steps{display:flex;padding:1.4rem 2.5rem;border-bottom:0.5px solid rgba(8,44,32,0.08);gap:0;}
+.step-item{flex:1;display:flex;align-items:center;gap:10px;font-size:9px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);position:relative;}
+.step-item::after{content:'';flex:1;height:0.5px;background:rgba(8,44,32,0.12);margin:0 12px;}
+.step-item:last-child::after{display:none;}
+.step-num{width:22px;height:22px;border:0.5px solid rgba(8,44,32,0.2);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;transition:all 0.25s;}
+.step-item.active .step-num,.step-item.done .step-num{background:var(--green);color:var(--cream);border-color:var(--green);}
+.step-item.active{color:var(--green);}
+.modal-body{padding:2.5rem;}
+.modal-footer{padding:1.5rem 2.5rem;border-top:0.5px solid rgba(8,44,32,0.08);display:flex;align-items:center;justify-content:space-between;position:sticky;bottom:0;background:var(--cream);}
+.modal-footer-summary{font-size:12px;color:var(--muted);}
+.modal-footer-summary strong{font-family:var(--serif);font-size:1.3rem;font-weight:300;color:var(--green);margin-left:8px;}
+.btn-back{font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;background:none;border:none;color:var(--muted);cursor:pointer;transition:color 0.2s;}
+.btn-back:hover{color:var(--green);}
+.btn-next{font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;padding:12px 32px;background:var(--green);color:var(--cream);border:none;cursor:pointer;transition:background 0.2s;}
+.btn-next:hover{background:var(--green-mid);}
+.room-cards{display:flex;flex-direction:column;gap:1px;background:rgba(8,44,32,0.08);}
+.room-card-row{background:var(--cream);display:grid;grid-template-columns:180px 1fr auto;align-items:center;cursor:pointer;transition:background 0.2s;border-left:3px solid transparent;}
+.room-card-row:hover{background:var(--cream-dark);}
+.room-card-row.picked{border-left-color:var(--green);background:var(--cream-dark);}
+.room-card-img-m{height:120px;background-size:cover;background-position:center;}
+.room-card-info{padding:1.2rem 1.5rem;}
+.room-card-name{font-family:var(--serif);font-size:1.1rem;font-weight:300;margin-bottom:4px;}
+.room-card-name em{font-style:italic;}
+.room-card-specs{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.room-card-desc{font-size:12px;color:var(--muted);line-height:1.7;}
+.room-card-price{padding:1.2rem 1.8rem;text-align:right;border-left:0.5px solid rgba(8,44,32,0.08);min-width:130px;}
+.price-amount{font-family:var(--serif);font-size:1.5rem;font-weight:300;}
+.price-label{font-size:9px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-top:2px;}
+.price-total{font-size:10px;color:var(--muted);margin-top:4px;}
+.room-pick-btn{display:block;margin-top:10px;font-family:var(--sans);font-size:8.5px;letter-spacing:0.18em;text-transform:uppercase;padding:7px 14px;border:0.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;transition:all 0.2s;width:100%;}
+.room-card-row.picked .room-pick-btn{background:var(--green);color:var(--cream);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.form-field{display:flex;flex-direction:column;gap:6px;}
+.form-field.full{grid-column:1/-1;}
+.form-field label{font-size:8px;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);font-weight:300;}
+.form-field input,.form-field select,.form-field textarea{border:none;border-bottom:0.5px solid rgba(8,44,32,0.2);background:transparent;font-family:var(--sans);font-size:13px;font-weight:300;color:var(--green);padding:8px 0;outline:none;transition:border-color 0.2s;width:100%;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-bottom-color:var(--green);}
+.form-field textarea{resize:none;height:80px;}
+.form-section-label{font-size:8px;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;margin-top:2rem;padding-bottom:0.8rem;border-bottom:0.5px solid rgba(8,44,32,0.08);}
+.form-section-label:first-child{margin-top:0;}
+.payment-layout{display:grid;grid-template-columns:1fr 300px;gap:2.5rem;align-items:start;}
+.card-icons{display:flex;gap:6px;margin-bottom:1.2rem;}
+.card-icon{padding:4px 10px;border:0.5px solid rgba(8,44,32,0.15);font-size:9px;letter-spacing:0.1em;color:var(--muted);}
+.order-summary{background:var(--green);color:var(--cream);padding:2rem;}
+.summary-title{font-family:var(--serif);font-size:1rem;font-weight:300;margin-bottom:1.5rem;letter-spacing:0.04em;}
+.summary-row{display:flex;justify-content:space-between;font-size:12px;font-weight:300;padding:0.6rem 0;border-bottom:0.5px solid rgba(245,240,232,0.1);}
+.summary-row:last-child{border-bottom:none;}
+.summary-row.total{font-family:var(--serif);font-size:1.1rem;margin-top:0.5rem;padding-top:1rem;border-top:0.5px solid rgba(245,240,232,0.2);border-bottom:none;}
+.summary-label{color:rgba(245,240,232,0.6);}
+.secure-note{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--muted);margin-top:1.2rem;}
+.confirm-wrap{text-align:center;padding:3rem 2rem;}
+.confirm-icon{font-size:2.5rem;margin-bottom:1.5rem;}
+.confirm-title{font-family:var(--serif);font-size:2.2rem;font-weight:300;margin-bottom:0.8rem;}
+.confirm-title em{font-style:italic;}
+.confirm-sub{font-size:13px;color:var(--muted);line-height:1.8;max-width:480px;margin:0 auto 2.5rem;}
+.confirm-details{display:inline-grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(8,44,32,0.08);margin-bottom:2.5rem;text-align:left;}
+.confirm-detail{background:var(--cream);padding:1.2rem 1.8rem;}
+.confirm-detail-label{font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.confirm-detail-val{font-family:var(--serif);font-size:1rem;font-weight:300;}
+
+/* ── DAY TABS ── */
+.day-tab{flex:1;padding:0.9rem 0.5rem;background:var(--cream);border:none;font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all 0.2s;border-bottom:2px solid transparent;}
+.day-tab:hover{background:var(--cream-dark);color:var(--green);}
+.day-tab.active{background:var(--cream);color:var(--green);border-bottom-color:var(--green);}
+.day-content{display:none;}
+.day-content.active{display:block;}
+.schedule-block{padding:0;}
+.schedule-time{font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;padding-bottom:0.5rem;border-bottom:0.5px solid rgba(8,44,32,0.08);}
+.schedule-item{font-size:13px;font-weight:300;line-height:1;padding:0.55rem 0;border-bottom:0.5px solid rgba(8,44,32,0.05);color:var(--green);}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-links">
+    <a onclick="goTo('sleep')">Sleep</a>
+    <a onclick="goTo('dine')">Dine</a>
+    <a onclick="goTo('relax')">Relax</a>
+  </div>
+  <div class="nav-logo" onclick="goTo('home')">La Folie Lodge <span>Don Daeng Island · Laos</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a onclick="goTo('experience')">Experience</a>
+      <a onclick="goTo('gallery')">Gallery</a>
+      <a onclick="goTo('contact')">Contact</a>
+    </div>
+    <button class="nav-book" onclick="openModal()">Reserve</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HOME PAGE ═══════════════════════════ -->
+<div class="page active fade-in" id="page-home">
+  <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1800&q=85');margin-top:65px;">
+    <div class="hero-eyebrow">Don Daeng Island · Champasak · Southern Laos</div>
+    <h1 class="hero-title">Where the <em>Mekong</em><br>meets the horizon</h1>
+    <div class="hero-sub">25 exclusive rooms &amp; suites · Riverside ecolodge</div>
+    <div class="hero-cta">
+      <span class="btn-solid" onclick="openModal()">Reserve a room</span>
+      <span class="btn-light" onclick="goTo('sleep')">Discover the lodge</span>
+    </div>
+    <div class="hero-scroll">Scroll to explore</div>
+  </div>
+
+  <!-- Booking Bar -->
+  <div class="booking-wrap" id="booking-wrap" onmousedown="event.stopPropagation()">
+    <div class="booking-bar">
+      <div class="booking-field" id="bf-arrival" onclick="openDrawer('arrival')"><label>Arrival</label><div class="field-value" id="fv-arrival">Select date</div><div class="field-underline"></div></div>
+      <div class="booking-field" id="bf-departure" onclick="openDrawer('departure')"><label>Departure</label><div class="field-value" id="fv-departure">Select date</div><div class="field-underline"></div></div>
+      <div class="booking-field" id="bf-guests" onclick="openDrawer('guests')"><label>Guests</label><div class="field-value filled" id="fv-guests">2 adults</div><div class="field-underline"></div></div>
+      <div class="booking-field" id="bf-room" onclick="openDrawer('room')" style="border-right:none;"><label>Room type</label><div class="field-value filled" id="fv-room">All rooms</div><div class="field-underline"></div></div>
+      <button class="booking-btn" onclick="openModal()">Check availability</button>
+    </div>
+    <div class="booking-drawer" id="booking-drawer">
+      <div class="drawer-inner" id="drawer-inner"></div>
+      <div class="drawer-close-row">
+        <button class="drawer-clear" onclick="clearDates()">Clear dates</button>
+        <button class="drawer-done" onclick="closeDrawer()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <section>
+    <div class="intro-grid reveal">
+      <div>
+        <div class="s-label">The Lodge</div>
+        <h2 class="s-heading">A hidden gem<br>on the <em>Red Island</em></h2>
+        <p class="s-body">Nestled on the serene shores of Don Daeng, La Folie Lodge is where life slows to the rhythm of the Mekong. Only 25 exclusive wooden rooms and suites, each with a private terrace and panoramic views over the sacred Champasak mountains.</p>
+        <div class="intro-stats">
+          <div class="stat"><div class="stat-num">25</div><div class="stat-lbl">Exclusive rooms</div></div>
+          <div class="stat"><div class="stat-num">22</div><div class="stat-lbl">Activities</div></div>
+          <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Packages</div></div>
+          <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Community projects</div></div>
+        </div>
+      </div>
+      <div class="intro-img" style="background-image:url('https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=1000&q=85');"></div>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  <div class="awards-bar reveal">
+    <div class="award-item"><strong>National Geographic</strong>Unique Lodges of the World</div>
+    <div class="award-sep"></div>
+    <div class="award-item"><strong>Travelife Gold</strong>Sustainability certified</div>
+    <div class="award-sep"></div>
+    <div class="award-item"><strong>TripAdvisor</strong>Travellers' Choice 2025</div>
+    <div class="award-sep"></div>
+    <div class="award-item"><strong>ASEAN Green Award</strong>Eco-responsible tourism</div>
+  </div>
+
+  <!-- Rooms -->
+  <section class="rooms-section">
+    <div class="rooms-header reveal">
+      <div><div class="s-label" style="color:var(--sand);">Where you sleep</div><h2 class="s-heading" style="color:var(--cream);">Bungalows <em>&amp;</em> Suites</h2></div>
+      <span class="link-sand" onclick="goTo('sleep')">View all rooms</span>
+    </div>
+    <div class="rooms-grid reveal">
+      <div class="room-card" onclick="goTo('room-bungalow')"><div class="room-img-wrap"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80" alt=""/><div class="room-overlay"></div></div><div class="room-info"><div class="room-name"><em>Mekong View</em> Bungalow</div><div class="room-specs"><span>River view</span><span>·</span><span>Terrace</span></div><span class="room-explore">Explore →</span></div></div>
+      <div class="room-card" onclick="goTo('room-maisak')"><div class="room-img-wrap"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700&q=80" alt=""/><div class="room-overlay"></div></div><div class="room-info"><div class="room-name"><em>Suite</em> Mai Sak</div><div class="room-specs"><span>2 terraces</span><span>·</span><span>Living room</span></div><span class="room-explore">Explore →</span></div></div>
+      <div class="room-card" onclick="goTo('room-banlao')"><div class="room-img-wrap"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80" alt=""/><div class="room-overlay"></div></div><div class="room-info"><div class="room-name"><em>Ban Lao</em> Suite</div><div class="room-specs"><span>Heritage</span><span>·</span><span>Garden</span></div><span class="room-explore">Explore →</span></div></div>
+      <div class="room-card" onclick="goTo('room-residence')"><div class="room-img-wrap"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=700&q=80" alt=""/><div class="room-overlay"></div></div><div class="room-info"><div class="room-name"><em>The</em> Residence</div><div class="room-specs"><span>Private villa</span><span>·</span><span>Panoramic</span></div><span class="room-explore">Explore →</span></div></div>
+    </div>
+  </section>
+
+  <!-- Experience split -->
+  <div class="exp-section reveal">
+    <div class="exp-img" style="background-image:url('https://images.unsplash.com/photo-1528127269322-539801943592?w=1000&q=85');"></div>
+    <div class="exp-content">
+      <div class="s-label">Southern Laos</div>
+      <h2 class="s-heading">Beyond<br>the <em>lodge</em></h2>
+      <p class="s-body">Immerse yourself in the culture, nature, and wonder of Southern Laos. From temple ruins to river cruises, jungle treks to island encounters.</p>
+      <div class="exp-list">
+        <div class="exp-item" onclick="goTo('experience')"><span class="exp-name">Don Daeng Island</span><span class="exp-tag">Cycling · Villages</span><span class="exp-arrow">→</span></div>
+        <div class="exp-item" onclick="goTo('experience')"><span class="exp-name">Vat Phu Temple</span><span class="exp-tag">UNESCO Heritage</span><span class="exp-arrow">→</span></div>
+        <div class="exp-item" onclick="goTo('experience')"><span class="exp-name">4,000 Islands</span><span class="exp-tag">River · Nature</span><span class="exp-arrow">→</span></div>
+        <div class="exp-item" onclick="goTo('experience')"><span class="exp-name">Bolaven Plateau</span><span class="exp-tag">Waterfalls · Coffee</span><span class="exp-arrow">→</span></div>
+        <div class="exp-item" onclick="goTo('experience')"><span class="exp-name">Mekong Sunset Cruise</span><span class="exp-tag">Exclusive</span><span class="exp-arrow">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <section>
+    <div class="reviews-header reveal"><div class="s-label" style="display:flex;justify-content:center;">In their words</div><h2 class="s-heading" style="text-align:center;margin-top:0.5rem;">Lovely people.<br><em>Extraordinary experiences.</em></h2></div>
+    <div class="reviews-grid reveal">
+      <div class="review-card"><div class="review-source">TripAdvisor · Honeymoon</div><div class="review-title">"A five star experience from beginning to end"</div><p class="review-text">A very special place. The island is beautiful, and the hotel has been set up like a social enterprise to encourage investment in local people.</p><div class="review-author">Clemie B. · 1 night</div></div>
+      <div class="review-card"><div class="review-source">Booking.com · Couple</div><div class="review-title">"Such an awesome place to relax"</div><p class="review-text">We booked for 2 nights and ended up staying a third. The resort, rooms, pool — all lovely. The biggest praise is for the team.</p><div class="review-author">Sara J. · 3 nights</div></div>
+      <div class="review-card"><div class="review-source">Booking.com · Family</div><div class="review-title">"Wonderful hotel on a peaceful island"</div><p class="review-text">On a peaceful island with boat service directly to it. Staff couldn't be more helpful. We highly recommend cycling around the island.</p><div class="review-author">Alison · 2 nights</div></div>
+    </div>
+  </section>
+
+  <!-- Eco -->
+  <section class="eco-section reveal">
+    <div><div class="s-label" style="color:var(--sand);">Ecolodge</div><h2 class="s-heading" style="color:var(--cream);">Rooted in<br>the <em>community</em></h2></div>
+    <div class="eco-projects">
+      <div class="eco-proj"><div class="eco-num">5</div><div class="eco-lbl">Community projects</div></div>
+      <div class="eco-proj"><div class="eco-num">Gold</div><div class="eco-lbl">Travelife certified</div></div>
+      <div class="eco-proj"><div class="eco-num">NG</div><div class="eco-lbl">Nat. Geographic listed</div></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section reveal" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80');">
+    <div class="s-label" style="color:rgba(245,240,232,0.65);">Begin your journey</div>
+    <h2 class="s-heading" style="color:var(--cream);margin-top:0.5rem;margin-bottom:2rem;">Reserve your stay<br><em>on the Mekong</em></h2>
+    <span class="btn-solid" onclick="openModal()" style="cursor:pointer;">Check availability</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div><div class="footer-brand">La Folie Lodge <span>Don Daeng Island · Laos</span></div><p style="font-size:12px;color:var(--muted);margin-top:1.2rem;line-height:1.8;font-weight:300;">Done Daeng, District Pathoumphone<br>BP 668 Paksé, Lao PDR<br>+856 20 55 532 004<br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ec85828a83ac808d8a83808589c1808d839fc28f8381">[email&#160;protected]</a></p></div>
+    <div class="footer-col"><h4>Discover</h4><a onclick="goTo('sleep')">Sleep</a><a onclick="goTo('dine')">Dine</a><a onclick="goTo('relax')">Relax</a><a onclick="goTo('experience')">Experience</a><a onclick="goTo('gallery')">Gallery</a></div>
+    <div class="footer-col"><h4>Plan your stay</h4><a onclick="goTo('contact')">How to get there</a><a>Boat transfers</a><a>Best season</a><a onclick="goTo('contact')">Contact us</a></div>
+    <div class="footer-col"><h4>Connect</h4><a>Instagram</a><a>Facebook</a><a>TripAdvisor</a><a>Booking.com</a></div>
+  </footer>
+  <div class="footer-bottom"><span>© 2026 La Folie Lodge. All rights reserved.</span><span>Privacy · Cookies · Terms</span></div>
+</div>
+
+<!-- ═══════════════════════════ SLEEP PAGE ═══════════════════════════ -->
+<div class="page" id="page-sleep">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=85');">
+    <div class="s-label" style="color:rgba(245,240,232,0.7);">Where you sleep</div>
+    <h1 class="hero-title" style="font-size:clamp(2.5rem,5vw,4rem);">Bungalows <em>&amp;</em> Suites</h1>
+    <p style="font-size:11px;letter-spacing:0.18em;opacity:0.65;margin-top:0.8rem;">25 exclusive rooms on the Mekong</p>
+  </div>
+  <section>
+    <div class="s-label">Our rooms</div>
+    <h2 class="s-heading">Four distinct <em>sanctuaries</em></h2>
+    <p class="s-body">Each room at La Folie is crafted from local timber, with private terraces overlooking the Mekong or the tropical gardens. All rooms include complimentary breakfast, boat transfers, and access to the pool and gardens.</p>
+  </section>
+  <section class="rooms-section" style="padding-top:0;">
+    <div class="rooms-grid">
+      <div class="room-card" onclick="goTo('room-bungalow')"><div class="room-img-wrap"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80" alt=""/><div class="room-overlay"></div></div><div class="room-info"><div class="room-name"><em>Mekong View</em> Bungalow</div><div class="room-specs"><span>From $180/night</span></div><span class="room-explore">Explore →</span></div></div>
+      <div class="room-card" onclick="goTo('room-maisak')"><div class="room-img-wrap"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700&q=80" alt=""/><div class="room-overlay"></div></div><div class="room-info"><div class="room-name"><em>Suite</em> Mai Sak</div><div class="room-specs"><span>From $280/night</span></div><span class="room-explore">Explore →</span></div></div>
+      <div class="room-card" onclick="goTo('room-banlao')"><div class="room-img-wrap"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80" alt=""/><div class="room-overlay"></div></div><div class="room-info"><div class="room-name"><em>Ban Lao</em> Suite</div><div class="room-specs"><span>From $240/night</span></div><span class="room-explore">Explore →</span></div></div>
+      <div class="room-card" onclick="goTo('room-residence')"><div class="room-img-wrap"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=700&q=80" alt=""/><div class="room-overlay"></div></div><div class="room-info"><div class="room-name"><em>The</em> Residence</div><div class="room-specs"><span>From $420/night</span></div><span class="room-explore">Explore →</span></div></div>
+    </div>
+  </section>
+  <div class="footer-bottom" style="margin-top:4rem;"><span>© 2026 La Folie Lodge</span><span onclick="goTo('home')" style="cursor:pointer;">← Back to home</span></div>
+</div>
+
+<!-- ═══════════════════════════ ROOM DETAIL PAGES ═══════════════════ -->
+<div class="page" id="page-room-bungalow">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=85');"><div class="s-label" style="color:rgba(245,240,232,0.7);">Sleep</div><h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.5rem);"><em>Mekong View</em> Bungalow</h1></div>
+  <section>
+    <div class="room-detail-grid">
+      <div>
+        <div class="room-detail-imgs">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900&q=85" alt=""/>
+          <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=500&q=80" alt=""/>
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80" alt=""/>
+        </div>
+      </div>
+      <div>
+        <div class="s-label">Mekong View Bungalow</div>
+        <h2 class="s-heading"><em>Riverside</em> serenity</h2>
+        <p class="s-body">Wake to the Mekong flowing silently past your private terrace. Crafted entirely from local timber, the bungalow blends effortlessly with the landscape — open, airy, and deeply connected to the river.</p>
+        <div class="room-amenities">
+          <div class="amenity">King-size bed</div><div class="amenity">Private terrace</div>
+          <div class="amenity">River view</div><div class="amenity">Air conditioning</div>
+          <div class="amenity">Breakfast included</div><div class="amenity">Free WiFi</div>
+          <div class="amenity">Outdoor shower</div><div class="amenity">Mini bar</div>
+        </div>
+        <div class="room-price-box">
+          <div class="room-price-num">$180</div>
+          <div class="room-price-lbl">per night · breakfast included</div>
+          <br/>
+          <span class="btn-green" onclick="openModal()" style="cursor:pointer;">Reserve this room</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="footer-bottom"><span>© 2026 La Folie Lodge</span><span onclick="goTo('sleep')" style="cursor:pointer;">← All rooms</span></div>
+</div>
+
+<div class="page" id="page-room-maisak">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1600&q=85');"><div class="s-label" style="color:rgba(245,240,232,0.7);">Sleep</div><h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.5rem);"><em>Suite</em> Mai Sak</h1></div>
+  <section>
+    <div class="room-detail-grid">
+      <div>
+        <div class="room-detail-imgs">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900&q=85" alt=""/>
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80" alt=""/>
+          <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=500&q=80" alt=""/>
+        </div>
+      </div>
+      <div>
+        <div class="s-label">Suite Mai Sak</div>
+        <h2 class="s-heading"><em>Elevated</em> elegance</h2>
+        <p class="s-body">Elegance meets the enchanting vistas of the Mekong. The Suite Mai Sak offers a generous bedroom and a separate living room with sofa bed, two private balconies, and a dressing room — all with panoramic river views.</p>
+        <div class="room-amenities">
+          <div class="amenity">King-size bed + sofa bed</div><div class="amenity">2 private terraces</div>
+          <div class="amenity">Panoramic view</div><div class="amenity">Separate living room</div>
+          <div class="amenity">Breakfast included</div><div class="amenity">Dressing room</div>
+          <div class="amenity">Air conditioning</div><div class="amenity">Free WiFi</div>
+        </div>
+        <div class="room-price-box">
+          <div class="room-price-num">$280</div>
+          <div class="room-price-lbl">per night · breakfast included</div>
+          <br/>
+          <span class="btn-green" onclick="openModal()" style="cursor:pointer;">Reserve this room</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="footer-bottom"><span>© 2026 La Folie Lodge</span><span onclick="goTo('sleep')" style="cursor:pointer;">← All rooms</span></div>
+</div>
+
+<div class="page" id="page-room-banlao">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1600&q=85');"><div class="s-label" style="color:rgba(245,240,232,0.7);">Sleep</div><h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.5rem);"><em>Ban Lao</em> Suite</h1></div>
+  <section>
+    <div class="room-detail-grid">
+      <div>
+        <div class="room-detail-imgs">
+          <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=900&q=85" alt=""/>
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=500&q=80" alt=""/>
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80" alt=""/>
+        </div>
+      </div>
+      <div>
+        <div class="s-label">Ban Lao Suite</div>
+        <h2 class="s-heading">Heritage <em>sanctuary</em></h2>
+        <p class="s-body">Step into an enchanting sanctuary where cultural heritage and serenity harmonise. The Ban Lao Suite draws on traditional Lao architecture — intricate woodwork, open verandahs, and a deep connection to the island's spirit.</p>
+        <div class="room-amenities">
+          <div class="amenity">Traditional Lao design</div><div class="amenity">Private garden</div>
+          <div class="amenity">King-size bed</div><div class="amenity">Open veranda</div>
+          <div class="amenity">Breakfast included</div><div class="amenity">Air conditioning</div>
+          <div class="amenity">Free WiFi</div><div class="amenity">Mini bar</div>
+        </div>
+        <div class="room-price-box">
+          <div class="room-price-num">$240</div>
+          <div class="room-price-lbl">per night · breakfast included</div>
+          <br/>
+          <span class="btn-green" onclick="openModal()" style="cursor:pointer;">Reserve this room</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="footer-bottom"><span>© 2026 La Folie Lodge</span><span onclick="goTo('sleep')" style="cursor:pointer;">← All rooms</span></div>
+</div>
+
+<div class="page" id="page-room-residence">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=85');"><div class="s-label" style="color:rgba(245,240,232,0.7);">Sleep</div><h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.5rem);"><em>The</em> Residence</h1></div>
+  <section>
+    <div class="room-detail-grid">
+      <div>
+        <div class="room-detail-imgs">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=900&q=85" alt=""/>
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=500&q=80" alt=""/>
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=500&q=80" alt=""/>
+        </div>
+      </div>
+      <div>
+        <div class="s-label">The Residence — Private Villa</div>
+        <h2 class="s-heading">The ultimate <em>privacy</em></h2>
+        <p class="s-body">Experience absolute privacy and space in The Residence — a standalone private villa with two bedrooms, a stunning panoramic terrace overlooking the Mekong and the sacred Champasak mountains. Perfect for families or couples seeking complete seclusion.</p>
+        <div class="room-amenities">
+          <div class="amenity">2 bedrooms</div><div class="amenity">Panoramic terrace</div>
+          <div class="amenity">Full private villa</div><div class="amenity">Living room</div>
+          <div class="amenity">Breakfast included</div><div class="amenity">Private garden</div>
+          <div class="amenity">Air conditioning</div><div class="amenity">Dedicated staff</div>
+        </div>
+        <div class="room-price-box">
+          <div class="room-price-num">$420</div>
+          <div class="room-price-lbl">per night · breakfast included</div>
+          <br/>
+          <span class="btn-green" onclick="openModal()" style="cursor:pointer;">Reserve this room</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="footer-bottom"><span>© 2026 La Folie Lodge</span><span onclick="goTo('sleep')" style="cursor:pointer;">← All rooms</span></div>
+</div>
+
+<!-- ═══════════════════════════ DINE PAGE ═══════════════════════════ -->
+<div class="page" id="page-dine">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85');"><div class="s-label" style="color:rgba(245,240,232,0.7);">Culinary</div><h1 class="hero-title" style="font-size:clamp(2.5rem,5vw,4rem);">Dine at <em>La Folie</em></h1></div>
+  <section>
+    <div class="s-label">Our cuisine</div>
+    <h2 class="s-heading">From the garden<br>to <em>your table</em></h2>
+    <p class="s-body">La Folie's kitchen draws on what grows on the island, what the river offers, and what the Bolaven plateau produces. Our open-air poolside restaurant serves authentic Lao alongside thoughtful western dishes, all day long.</p>
+    <div class="dine-grid">
+      <div class="dine-card"><div class="dine-card-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt=""/></div><div class="dine-card-body"><div class="dine-card-tag">All day dining</div><div class="dine-card-title">The <em>Restaurant</em></div><p class="dine-card-desc">Open-air poolside dining with views stretching across the Mekong. A menu spanning authentic Lao to classic western, using organic produce from our island garden. Breakfast, lunch, and dinner served daily.</p></div></div>
+      <div class="dine-card"><div class="dine-card-img"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=700&q=80" alt=""/></div><div class="dine-card-body"><div class="dine-card-tag">Cocktails &amp; spirits</div><div class="dine-card-title">The <em>Bar</em></div><p class="dine-card-desc">Lao-inspired cocktails, imported wines, local craft beers, and freshly squeezed juices. Settle in at sunset with a Mekong Mule as the light turns gold over the river and mountains.</p></div></div>
+      <div class="dine-card" style="grid-column:1/-1;"><div style="display:grid;grid-template-columns:1fr 1fr;"><div class="dine-card-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80" alt=""/></div><div class="dine-card-body" style="display:flex;flex-direction:column;justify-content:center;"><div class="dine-card-tag">Private experience</div><div class="dine-card-title">Dine under<br>the <em>stars</em></div><p class="dine-card-desc">For a truly memorable evening, arrange a private dinner under the open sky — on the beach, by the rice fields, or in the garden. Our chefs craft a bespoke menu for your evening. Contact us to arrange.</p><br/><span class="btn-outline" onclick="goTo('contact')" style="width:fit-content;">Enquire now</span></div></div></div>
+    </div>
+  </section>
+  <div class="dine-hours">
+    <div class="dine-hour-item"><div class="dine-hour-label">Breakfast</div><div class="dine-hour-time">7:00 – 10:30</div></div>
+    <div class="dine-hour-item"><div class="dine-hour-label">Lunch &amp; All day</div><div class="dine-hour-time">11:30 – 17:00</div></div>
+    <div class="dine-hour-item"><div class="dine-hour-label">Dinner</div><div class="dine-hour-time">18:30 – 22:00</div></div>
+  </div>
+  <div class="footer-bottom" style="margin-top:0;"><span>© 2026 La Folie Lodge</span><span onclick="goTo('home')" style="cursor:pointer;">← Back to home</span></div>
+</div>
+
+<!-- ═══════════════════════════ RELAX / YOGA PAGE ═══════════════════════════ -->
+<div class="page" id="page-relax">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1600&q=85');">
+    <div class="s-label" style="color:rgba(245,240,232,0.7);">Wellness · Yoga · Retreats</div>
+    <h1 class="hero-title" style="font-size:clamp(2.5rem,5vw,4rem);">A moment with <em>yourself</em></h1>
+    <p style="font-size:11px;letter-spacing:0.18em;opacity:0.65;margin-top:0.8rem;">Yoga &amp; Wellness Retreat · Don Daeng Island</p>
+  </div>
+
+  <!-- Intro -->
+  <section>
+    <div class="intro-grid">
+      <div>
+        <div class="s-label">Current Program</div>
+        <h2 class="s-heading">Drop the grind.<br><em>Stretch your spine.</em></h2>
+        <p class="s-body">La Folie Lodge is a sanctuary for wellness seekers, offering restorative retreats that blend traditional practices with modern serenity. The island invites you to reconnect with your inner self while embracing the rhythms of nature.</p>
+        <div style="margin-top:2rem;padding:1.8rem;border:0.5px solid rgba(8,44,32,0.12);background:var(--cream-dark);">
+          <div class="s-label" style="margin-bottom:1rem;">2026 Season</div>
+          <div style="display:flex;flex-direction:column;gap:0.8rem;">
+            <div style="font-size:13px;font-weight:300;line-height:1.8;color:var(--green);"><strong style="font-family:var(--serif);font-weight:400;">January – March 2026</strong><br/>Public and private classes, short and long retreats with Kitty, resident Yoga &amp; Pilates teacher.</div>
+            <div style="font-size:13px;font-weight:300;line-height:1.8;color:var(--muted);"><strong style="font-family:var(--serif);font-weight:400;color:var(--green);">July – September</strong><br/>Open to teachers interested in organising a retreat.</div>
+            <div style="font-size:13px;font-weight:300;line-height:1.8;color:var(--muted);"><strong style="font-family:var(--serif);font-weight:400;color:var(--green);">October 2026 – March 2027</strong><br/>Open to candidates for resident Yoga teacher.</div>
+          </div>
+          <div style="margin-top:1.5rem;font-size:11px;font-style:italic;color:var(--muted);">Spaces are limited — embrace your retreat before it slips away.</div>
+        </div>
+      </div>
+      <div class="intro-img" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1000&q=85');height:580px;"></div>
+    </div>
+  </section>
+
+  <!-- What's included -->
+  <section style="background:var(--green);color:var(--cream);padding:6rem 3.5rem;">
+    <div class="s-label" style="color:var(--sand);">Your retreat</div>
+    <h2 class="s-heading" style="color:var(--cream);margin-bottom:3rem;">Everything <em>included</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,0.06);">
+      <div style="background:var(--green);padding:2rem 1.8rem;">
+        <div style="font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--sand);margin-bottom:0.8rem;">01</div>
+        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sand);margin-bottom:0.6rem;">Accommodation</div>
+        <p style="font-size:13px;font-weight:300;line-height:1.8;color:rgba(245,240,232,0.7);">Comfortable wooden bungalows with stunning Mekong views and private terraces.</p>
+      </div>
+      <div style="background:var(--green);padding:2rem 1.8rem;">
+        <div style="font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--sand);margin-bottom:0.8rem;">02</div>
+        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sand);margin-bottom:0.6rem;">Daily yoga &amp; meditation</div>
+        <p style="font-size:13px;font-weight:300;line-height:1.8;color:rgba(245,240,232,0.7);">Morning and evening yoga sessions, meditation, and philosophy talks in our 84sqm Yoga Shala.</p>
+      </div>
+      <div style="background:var(--green);padding:2rem 1.8rem;">
+        <div style="font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--sand);margin-bottom:0.8rem;">03</div>
+        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sand);margin-bottom:0.6rem;">Full board meals</div>
+        <p style="font-size:13px;font-weight:300;line-height:1.8;color:rgba(245,240,232,0.7);">3 daily meals with vegetarian and vegan options, coconut water, and unlimited herbal tea.</p>
+      </div>
+      <div style="background:var(--green);padding:2rem 1.8rem;">
+        <div style="font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--sand);margin-bottom:0.8rem;">04</div>
+        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sand);margin-bottom:0.6rem;">Excursions</div>
+        <p style="font-size:13px;font-weight:300;line-height:1.8;color:rgba(245,240,232,0.7);">Vat Phu temple visit (from 4 days) and Bolaven Plateau tour (from 5 days).</p>
+      </div>
+      <div style="background:var(--green);padding:2rem 1.8rem;">
+        <div style="font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--sand);margin-bottom:0.8rem;">05</div>
+        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sand);margin-bottom:0.6rem;">Spa &amp; pool</div>
+        <p style="font-size:13px;font-weight:300;line-height:1.8;color:rgba(245,240,232,0.7);">Spa treatment included, free time by the pool, and island exploration at your own pace.</p>
+      </div>
+      <div style="background:var(--green);padding:2rem 1.8rem;">
+        <div style="font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--sand);margin-bottom:0.8rem;">06</div>
+        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sand);margin-bottom:0.6rem;">Culture &amp; activities</div>
+        <p style="font-size:13px;font-weight:300;line-height:1.8;color:rgba(245,240,232,0.7);">Village cooking class, monk interactions, shadow puppet theater and optional cultural activities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The space -->
+  <div class="relax-split">
+    <div class="relax-img" style="background-image:url('https://images.unsplash.com/photo-1588286840104-8957b019727f?w=900&q=85');"></div>
+    <div class="relax-content">
+      <div class="s-label">A peaceful haven</div>
+      <h2 class="s-heading">The Yoga <em>Shala</em></h2>
+      <p class="s-body">Unwind in our spacious, airy Sala — 84sqm nestled amidst lush greenery and sheltered by a traditional bamboo and rice straw roof. The beach is also available for yoga from November to May.</p>
+      <p class="s-body" style="margin-top:1rem;">Just a short distance from the lodge lies Vat Phu, one of the most ancient Shiva temples in Southeast Asia. Perched on the sacred Lingaparvata mountain above the Mekong, this spiritual site infuses your practice with profound energy.</p>
+    </div>
+  </div>
+
+  <!-- Daily schedule tabs -->
+  <section>
+    <div class="s-label">Sample daily schedule</div>
+    <h2 class="s-heading" style="margin-bottom:0.8rem;">Your retreat, <em>your way</em></h2>
+    <p style="font-size:13px;color:var(--muted);font-weight:300;margin-bottom:3rem;">Feel free to skip any activity or adjust to suit your preferences. Schedule may be modified due to seasonality or weather.</p>
+
+    <!-- Day tabs -->
+    <div style="display:flex;gap:1px;background:rgba(8,44,32,0.08);margin-bottom:1px;" id="day-tabs">
+      <button class="day-tab active" onclick="showDay(1)" id="tab-1">Day 1</button>
+      <button class="day-tab" onclick="showDay(2)" id="tab-2">Day 2</button>
+      <button class="day-tab" onclick="showDay(3)" id="tab-3">Day 3</button>
+      <button class="day-tab" onclick="showDay(4)" id="tab-4">Day 4</button>
+      <button class="day-tab" onclick="showDay(5)" id="tab-5">Day 5</button>
+      <button class="day-tab" onclick="showDay(6)" id="tab-6">Day 6</button>
+    </div>
+    <div style="border:0.5px solid rgba(8,44,32,0.1);padding:2.5rem;">
+      <div class="day-content active" id="day-1">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+          <div class="schedule-block"><div class="schedule-time">Morning</div><div class="schedule-item">Meditation</div><div class="schedule-item">Morning yoga</div><div class="schedule-item">Breakfast</div></div>
+          <div class="schedule-block"><div class="schedule-time">Afternoon</div><div class="schedule-item">Vat Phu visit</div><div class="schedule-item">Lunch in Champasak town</div><div class="schedule-item">Free time · Pool · Massage</div></div>
+          <div class="schedule-block"><div class="schedule-time">Evening</div><div class="schedule-item">Yoga session</div><div class="schedule-item">Dinner</div><div class="schedule-item">Yoga philosophy or Yoga Nidra</div></div>
+        </div>
+      </div>
+      <div class="day-content" id="day-2">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+          <div class="schedule-block"><div class="schedule-time">Morning</div><div class="schedule-item">Meditation</div><div class="schedule-item">Morning yoga</div><div class="schedule-item">Breakfast</div></div>
+          <div class="schedule-block"><div class="schedule-time">Afternoon</div><div class="schedule-item">Vat Phu visit</div><div class="schedule-item">Lunch in Champasak town</div><div class="schedule-item">Free time · Pool · Coconut drink</div></div>
+          <div class="schedule-block"><div class="schedule-time">Evening</div><div class="schedule-item">Yoga session</div><div class="schedule-item">Dinner</div><div class="schedule-item">Evening activity</div></div>
+        </div>
+      </div>
+      <div class="day-content" id="day-3">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+          <div class="schedule-block"><div class="schedule-time">Morning</div><div class="schedule-item">Meditation</div><div class="schedule-item">Morning yoga</div><div class="schedule-item">Breakfast</div></div>
+          <div class="schedule-block"><div class="schedule-time">Afternoon</div><div class="schedule-item">Free time</div><div class="schedule-item">Cooking class at the village</div><div class="schedule-item">Lunch at the village</div></div>
+          <div class="schedule-block"><div class="schedule-time">Evening</div><div class="schedule-item">Free time · Pool · Massage</div><div class="schedule-item">Yoga session · Dinner</div><div class="schedule-item">Shadow puppet theater or live music</div></div>
+        </div>
+      </div>
+      <div class="day-content" id="day-4">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+          <div class="schedule-block"><div class="schedule-time">Morning</div><div class="schedule-item">Meditation</div><div class="schedule-item">Morning yoga</div><div class="schedule-item">Breakfast</div></div>
+          <div class="schedule-block"><div class="schedule-time">Afternoon</div><div class="schedule-item">Bolaven Plateau tour departure</div><div class="schedule-item">Lunch in Bolaven Plateau</div><div class="schedule-item">Return to lodge</div></div>
+          <div class="schedule-block"><div class="schedule-time">Evening</div><div class="schedule-item">Yoga session</div><div class="schedule-item">Dinner</div><div class="schedule-item">Evening activity</div></div>
+        </div>
+      </div>
+      <div class="day-content" id="day-5">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+          <div class="schedule-block"><div class="schedule-time">Morning</div><div class="schedule-item">Alm's giving — offering to monks</div><div class="schedule-item">Meditation · Morning yoga</div><div class="schedule-item">Breakfast</div></div>
+          <div class="schedule-block"><div class="schedule-time">Afternoon</div><div class="schedule-item">Community activity — visit monks</div><div class="schedule-item">Lunch at the lodge</div><div class="schedule-item">Free time · Pool · Massage</div></div>
+          <div class="schedule-block"><div class="schedule-time">Evening</div><div class="schedule-item">Visit monks during prayer</div><div class="schedule-item">Closing ceremony — traditional Baci</div><div class="schedule-item">Dinner</div></div>
+        </div>
+      </div>
+      <div class="day-content" id="day-6">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+          <div class="schedule-block"><div class="schedule-time">Morning</div><div class="schedule-item">Meditation</div><div class="schedule-item">Morning yoga</div><div class="schedule-item">Breakfast</div></div>
+          <div class="schedule-block"><div class="schedule-time">Midday</div><div class="schedule-item">Lunch</div><div class="schedule-item">Departures</div></div>
+          <div class="schedule-block"><div class="schedule-time">Note</div><div class="schedule-item" style="font-style:italic;color:var(--muted);">Extra nights available before or after retreat at special rates.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kitty -->
+  <div class="relax-split" style="flex-direction:row-reverse;">
+    <div class="relax-img" style="background-image:url('https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=900&q=85');"></div>
+    <div class="relax-content">
+      <div class="s-label">Your teacher</div>
+      <h2 class="s-heading"><em>Kitty</em> Lam</h2>
+      <p class="s-body">Kitty believes intentional movement and purposeful breath are antidotes to the rush of modern life. Here in Laos, the land of the unhurried, she reminds us of the beauty of presence in her yoga and pilates classes.</p>
+      <p class="s-body" style="margin-top:1rem;">Her classes are introspective and heartfelt — designed to cultivate mindfulness, strengthen the body, and create space for stillness. A certified instructor with more than 14 years of practice, she meets you where you are on your wellbeing journey.</p>
+      <br/>
+      <div style="padding:1.2rem 0;border-top:0.5px solid rgba(8,44,32,0.1);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);">Certified Yoga &amp; Pilates instructor · 14+ years practice</div>
+    </div>
+  </div>
+
+  <!-- Not included + CTA -->
+  <section style="background:var(--cream-dark);">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;">
+      <div>
+        <div class="s-label">What's not included</div>
+        <h2 class="s-heading" style="margin-bottom:2rem;">Good to <em>know</em></h2>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;">
+          <div style="font-size:13px;font-weight:300;line-height:1.8;color:var(--muted);padding:1rem 0;border-bottom:0.5px solid rgba(8,44,32,0.08);">✈ Airfare</div>
+          <div style="font-size:13px;font-weight:300;line-height:1.8;color:var(--muted);padding:1rem 0;border-bottom:0.5px solid rgba(8,44,32,0.08);">🚗 Airport transfers (arrangeable at extra cost from Paksé or Ubon Ratchathanee)</div>
+          <div style="font-size:13px;font-weight:300;line-height:1.8;color:var(--muted);padding:1rem 0;border-bottom:0.5px solid rgba(8,44,32,0.08);">🍹 Extra food, drinks, massages, optional activities</div>
+          <div style="font-size:13px;font-weight:300;line-height:1.8;color:var(--muted);padding:1rem 0;">🛏 Extra nights (special rates available before or after retreat)</div>
+        </div>
+      </div>
+      <div>
+        <div class="s-label">For teachers &amp; groups</div>
+        <h2 class="s-heading" style="margin-bottom:1.5rem;">Bring your <em>community</em></h2>
+        <p class="s-body">Yoga teachers, community leaders, and group organisers — if you're reading this, it's a sign. We are open to partnerships and collaborations, offering accommodation, meals, and remuneration in exchange for bringing your community to our serene haven.</p>
+        <br/>
+        <span class="btn-green" onclick="goTo('contact')" style="cursor:pointer;">Contact us to explore</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Retreat booking form -->
+  <section>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;">
+      <div>
+        <div class="s-label">Book your retreat</div>
+        <h2 class="s-heading" style="margin-bottom:1.5rem;">How to <em>join</em></h2>
+        <p class="s-body">Contact us directly with your details and we'll get back to you within 24 hours to confirm availability and answer any questions.</p>
+        <br/>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);">Phone &amp; WhatsApp</div>
+          <div style="font-size:14px;font-weight:300;">+856 20 55 532 004</div>
+          <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:0.8rem;">Email</div>
+          <div style="font-size:14px;font-weight:300;">info@lafolie-laos.com</div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="contact-field"><label>Name *</label><input type="text" placeholder="Your full name"/></div>
+          <div class="contact-field"><label>Email *</label><input type="email" placeholder="your@email.com"/></div>
+          <div class="contact-field"><label>Phone / WhatsApp</label><input type="tel" placeholder="+1 234 567 890"/></div>
+          <div class="contact-field"><label>Yoga experience</label><select><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          <div class="contact-field"><label>Favourite yoga styles</label><input type="text" placeholder="e.g. Hatha, Vinyasa, Yin..."/></div>
+          <div class="contact-field"><label>Preferred dates</label><input type="text" placeholder="e.g. February 10–17, 2026"/></div>
+          <div class="contact-field"><label>Dietary preferences or allergies</label><input type="text" placeholder="Vegetarian, vegan, gluten-free..."/></div>
+          <div class="contact-field"><label>Message</label><textarea placeholder="Anything else you'd like us to know?"></textarea></div>
+          <span class="btn-green" style="cursor:pointer;text-align:center;" onclick="alert('Your retreat enquiry has been sent! We will be in touch within 24 hours.')">Send retreat enquiry</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-bottom"><span>© 2026 La Folie Lodge</span><span onclick="goTo('home')" style="cursor:pointer;">← Back to home</span></div>
+</div>
+
+<!-- ═══════════════════════════ EXPERIENCE PAGE ═══════════════════════════ -->
+<div class="page" id="page-experience">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1528127269322-539801943592?w=1600&q=85');"><div class="s-label" style="color:rgba(245,240,232,0.7);">Southern Laos</div><h1 class="hero-title" style="font-size:clamp(2.5rem,5vw,4rem);">Explore <em>beyond</em></h1></div>
+  <section>
+    <div class="s-label">Activities &amp; tours</div>
+    <h2 class="s-heading">22 ways to discover<br><em>Southern Laos</em></h2>
+    <p class="s-body">From the ancient ruins of Vat Phu to the emerald waters of 4,000 Islands, La Folie Lodge is your gateway to the most remarkable experiences in Southern Laos. All tours arranged directly through our concierge team.</p>
+    <div class="exp-cards" style="margin-top:3rem;">
+      <div class="exp-card"><div class="exp-card-img"><img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80" alt=""/></div><div class="exp-card-body"><div class="exp-card-tag">Island · Cycling</div><div class="exp-card-title">Don Daeng Island</div><p class="exp-card-desc">Explore the island by bicycle through rice fields, traditional villages, and riverside paths untouched by traffic.</p></div></div>
+      <div class="exp-card"><div class="exp-card-img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt=""/></div><div class="exp-card-body"><div class="exp-card-tag">UNESCO · Heritage</div><div class="exp-card-title">Vat Phu Temple</div><p class="exp-card-desc">Visit one of Southeast Asia's most significant archaeological sites — a Khmer temple complex predating Angkor Wat, just 30 minutes away.</p></div></div>
+      <div class="exp-card"><div class="exp-card-img"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80" alt=""/></div><div class="exp-card-body"><div class="exp-card-tag">River · Nature</div><div class="exp-card-title">4,000 Islands</div><p class="exp-card-desc">Si Phan Don — a maze of river islands home to rare Irrawaddy dolphins, cascading waterfalls, and a pace of life measured in sunsets.</p></div></div>
+      <div class="exp-card"><div class="exp-card-img"><img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80" alt=""/></div><div class="exp-card-body"><div class="exp-card-tag">Waterfalls · Coffee</div><div class="exp-card-title">Bolaven Plateau</div><p class="exp-card-desc">Journey to the cool highland plateau — dramatic waterfalls, coffee plantations, and a chance to zipline over the forest canopy.</p></div></div>
+      <div class="exp-card"><div class="exp-card-img"><img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600&q=80" alt=""/></div><div class="exp-card-body"><div class="exp-card-tag">Exclusive · Private</div><div class="exp-card-title">Mekong Sunset Cruise</div><p class="exp-card-desc">Board a private boat as the sun descends over the Champasak mountains. Snacks, wine, and a Mekong sky unlike anywhere else on earth.</p></div></div>
+      <div class="exp-card"><div class="exp-card-img"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt=""/></div><div class="exp-card-body"><div class="exp-card-tag">Culture · Village</div><div class="exp-card-title">Village Encounters</div><p class="exp-card-desc">Meet the families of Don Daeng island, visit community projects supported by the lodge, and experience authentic village life.</p></div></div>
+    </div>
+  </section>
+  <div class="cta-section" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80');">
+    <div class="s-label" style="color:rgba(245,240,232,0.65);">Plan your stay</div>
+    <h2 class="s-heading" style="color:var(--cream);margin-top:0.5rem;margin-bottom:2rem;">Let us design<br>your <em>perfect itinerary</em></h2>
+    <span class="btn-solid" onclick="goTo('contact')" style="cursor:pointer;">Contact our concierge</span>
+  </div>
+  <div class="footer-bottom"><span>© 2026 La Folie Lodge</span><span onclick="goTo('home')" style="cursor:pointer;">← Back to home</span></div>
+</div>
+
+<!-- ═══════════════════════════ GALLERY PAGE ═══════════════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85');"><div class="s-label" style="color:rgba(245,240,232,0.7);">Visual story</div><h1 class="hero-title" style="font-size:clamp(2.5rem,5vw,4rem);"><em>Gallery</em></h1></div>
+  <section style="padding-bottom:2rem;">
+    <div class="s-label">La Folie in images</div>
+    <h2 class="s-heading">Life on the <em>Mekong</em></h2>
+  </section>
+  <div class="gallery-grid" style="padding:0 3.5rem 4rem;">
+    <div class="gallery-item tall" style="height:500px;"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=85" alt="" style="height:100%;"/></div>
+    <div class="gallery-item" style="height:246px;"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="" style="height:100%;"/></div>
+    <div class="gallery-item" style="height:246px;"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt="" style="height:100%;"/></div>
+    <div class="gallery-item" style="height:246px;"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="" style="height:100%;"/></div>
+    <div class="gallery-item" style="height:246px;"><img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600&q=80" alt="" style="height:100%;"/></div>
+    <div class="gallery-item wide" style="height:340px;"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1000&q=85" alt="" style="height:100%;"/></div>
+    <div class="gallery-item" style="height:340px;"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80" alt="" style="height:100%;"/></div>
+    <div class="gallery-item" style="height:280px;"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="" style="height:100%;"/></div>
+    <div class="gallery-item" style="height:280px;"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="" style="height:100%;"/></div>
+    <div class="gallery-item" style="height:280px;"><img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600&q=80" alt="" style="height:100%;"/></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 La Folie Lodge</span><span onclick="goTo('home')" style="cursor:pointer;">← Back to home</span></div>
+</div>
+
+<!-- ═══════════════════════════ CONTACT PAGE ═══════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero-small" style="background-image:url('https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=1600&q=85');"><div class="s-label" style="color:rgba(245,240,232,0.7);">Get in touch</div><h1 class="hero-title" style="font-size:clamp(2.5rem,5vw,4rem);"><em>Contact</em> us</h1></div>
+  <section>
+    <div class="contact-grid">
+      <div>
+        <div class="s-label">Find us</div>
+        <h2 class="s-heading">Don Daeng<br><em>Island</em></h2>
+        <p class="s-body">La Folie Lodge is located on Don Daeng Island, accessible by complimentary boat transfer from the town of Champasak, 30 minutes from Paksé International Airport.</p>
+        <br/>
+        <div class="contact-info-block"><div class="contact-info-label">Address</div><div class="contact-info-val">Done Daeng Island<br>District Pathoumphone<br>BP 668, Paksé, Lao PDR</div></div>
+        <div class="contact-info-block"><div class="contact-info-label">Phone</div><div class="contact-info-val">+856 20 55 532 004</div></div>
+        <div class="contact-info-block"><div class="contact-info-label">Email</div><div class="contact-info-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4b22252d240b272a2d2427222e66272a243865282426">[email&#160;protected]</a></div></div>
+        <div class="contact-info-block"><div class="contact-info-label">Nearest airport</div><div class="contact-info-val">Paksé International Airport<br>30 min by road + boat transfer</div></div>
+        <div class="map-placeholder">Map · Don Daeng Island, Champasak</div>
+      </div>
+      <div>
+        <div class="s-label">Send a message</div>
+        <h2 class="s-heading" style="margin-bottom:2rem;">We'd love to<br><em>hear from you</em></h2>
+        <div class="contact-form">
+          <div class="contact-field"><label>Full name *</label><input type="text" placeholder="Your name"/></div>
+          <div class="contact-field"><label>Email address *</label><input type="email" placeholder="your@email.com"/></div>
+          <div class="contact-field"><label>Phone number</label><input type="tel" placeholder="+1 234 567 890"/></div>
+          <div class="contact-field"><label>Subject</label>
+            <select><option>General enquiry</option><option>Room reservation</option><option>Private dining</option><option>Spa &amp; wellness</option><option>Tours &amp; activities</option><option>Wedding &amp; events</option></select>
+          </div>
+          <div class="contact-field"><label>Message *</label><textarea placeholder="How can we help you?"></textarea></div>
+          <span class="btn-green" style="cursor:pointer;text-align:center;" onclick="alert('Message sent! We will be in touch within 24 hours.')">Send message</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="footer-bottom"><span>© 2026 La Folie Lodge</span><span onclick="goTo('home')" style="cursor:pointer;">← Back to home</span></div>
+</div>
+
+<!-- ═══════════════════════════ BOOKING MODAL ═══════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Reserve your <em>stay</em></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-steps" id="modal-steps">
+      <div class="step-item active" id="step-1"><div class="step-num">1</div>Room</div>
+      <div class="step-item" id="step-2"><div class="step-num">2</div>Details</div>
+      <div class="step-item" id="step-3"><div class="step-num">3</div>Payment</div>
+      <div class="step-item" id="step-4"><div class="step-num">4</div>Confirm</div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer">
+      <button class="btn-back" id="btn-back" onclick="modalBack()">← Back</button>
+      <div class="modal-footer-summary" id="footer-summary"></div>
+      <button class="btn-next" id="btn-next" onclick="modalNext()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── PAGE NAVIGATION ──
+function goTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => { p.classList.remove('active','fade-in'); p.style.display='none'; });
+  const target = document.getElementById('page-' + pageId);
+  if (!target) return;
+  target.style.display = 'block';
+  requestAnimationFrame(() => { target.classList.add('active','fade-in'); });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const map = { home:'', sleep:'Sleep', dine:'Dine', relax:'Relax', experience:'Experience', gallery:'Gallery', contact:'Contact' };
+  document.querySelectorAll('.nav-links a').forEach(a => { if(a.textContent.trim() === map[pageId]) a.classList.add('active'); });
+  initReveals();
+}
+
+function initReveals() {
+  const reveals = document.querySelectorAll('.page.active .reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => { el.classList.remove('visible'); obs.observe(el); });
+}
+initReveals();
+
+// ── BOOKING DRAWER ──
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS_SHORT = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+const bk = { activePanel:null, arrDate:null, depDate:null, calYear:new Date().getFullYear(), calMonth:new Date().getMonth(), adults:2, children:0, infants:0, room:'all' };
+const ROOMS_LIST = [
+  {id:'all',name:'All rooms',sub:'Show all available'},
+  {id:'bungalow',name:'Mekong View Bungalow',sub:'River view · Terrace'},
+  {id:'maisak',name:'Suite Mai Sak',sub:'2 terraces · Living room'},
+  {id:'banlao',name:'Ban Lao Suite',sub:'Heritage · Garden'},
+  {id:'residence',name:'The Residence',sub:'Private villa · 2 bedrooms'},
+];
+function fmt(d){ if(!d) return null; return d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)+' '+d.getFullYear(); }
+function openDrawer(panel){
+  const drawer=document.getElementById('booking-drawer'), inner=document.getElementById('drawer-inner');
+  if(bk.activePanel===panel){closeDrawer();return;}
+  ['arrival','departure','guests','room'].forEach(id=>document.getElementById('bf-'+id).classList.remove('active'));
+  document.getElementById('bf-'+panel).classList.add('active');
+  bk.activePanel=panel;
+  if(panel==='arrival'||panel==='departure') inner.innerHTML=buildCalHTML();
+  else if(panel==='guests') inner.innerHTML=buildGuestHTML();
+  else if(panel==='room') inner.innerHTML=buildRoomHTML();
+  drawer.classList.add('open');
+}
+function closeDrawer(){
+  document.getElementById('booking-drawer').classList.remove('open');
+  ['arrival','departure','guests','room'].forEach(id=>document.getElementById('bf-'+id).classList.remove('active'));
+  bk.activePanel=null;
+}
+document.addEventListener('mousedown',e=>{ if(!e.target.closest('#booking-wrap')) closeDrawer(); });
+function buildCalHTML(){
+  const today=new Date();today.setHours(0,0,0,0);
+  let m0=bk.calMonth,y0=bk.calYear,m1=m0+1,y1=y0;
+  if(m1>11){m1=0;y1++;}
+  return `<div class="drawer-dates"><div><div class="drawer-section-label">Select arrival &amp; departure dates</div><div class="cal-months"><div><div class="cal-header"><button class="cal-nav" onclick="shiftCal(-1)">&#8249;</button><div class="cal-month-name">${MONTHS[m0]} ${y0}</div><div style="width:32px"></div></div><div class="cal-grid">${buildMonthGrid(y0,m0,today)}</div></div><div><div class="cal-header"><div style="width:32px"></div><div class="cal-month-name">${MONTHS[m1]} ${y1}</div><button class="cal-nav" onclick="shiftCal(1)">&#8250;</button></div><div class="cal-grid">${buildMonthGrid(y1,m1,today)}</div></div></div></div></div>`;
+}
+function buildMonthGrid(y,m,today){
+  let html=DAYS_SHORT.map(d=>`<div class="cal-day-name">${d}</div>`).join('');
+  const firstDay=new Date(y,m,1).getDay(),daysInMonth=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
+  for(let i=0;i<firstDay;i++) html+=`<div class="cal-day other-month">${prevDays-firstDay+i+1}</div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const td=new Date(y,m,d);td.setHours(0,0,0,0);
+    const isPast=td<today,isArr=bk.arrDate&&td.getTime()===bk.arrDate.getTime(),isDep=bk.depDate&&td.getTime()===bk.depDate.getTime(),inRange=bk.arrDate&&bk.depDate&&td>bk.arrDate&&td<bk.depDate;
+    let cls='cal-day';
+    if(isPast)cls+=' disabled';if(isArr||isDep)cls+=' selected';if(inRange)cls+=' in-range';
+    html+=`<div class="${cls}" onclick="pickDate(${y},${m},${d})">${d}</div>`;
+  }
+  return html;
+}
+function shiftCal(delta){bk.calMonth+=delta;if(bk.calMonth>11){bk.calMonth=0;bk.calYear++;}if(bk.calMonth<0){bk.calMonth=11;bk.calYear--;}document.getElementById('drawer-inner').innerHTML=buildCalHTML();}
+function pickDate(y,m,d){
+  const picked=new Date(y,m,d);
+  if(!bk.arrDate||(bk.arrDate&&bk.depDate)){bk.arrDate=picked;bk.depDate=null;updateField('arrival',fmt(picked));updateField('departure','Select date',false);}
+  else{if(picked<=bk.arrDate){bk.arrDate=picked;updateField('arrival',fmt(picked));}else{bk.depDate=picked;updateField('departure',fmt(picked));}}
+  document.getElementById('drawer-inner').innerHTML=buildCalHTML();
+}
+function buildGuestHTML(){
+  return `<div class="drawer-guests"><div class="drawer-section-label">Number of guests</div><div class="guest-row"><div><div class="guest-label">Adults</div><div class="guest-sub">Age 13+</div></div><div class="guest-controls"><button class="guest-btn" onclick="chg('adults',-1)" ${bk.adults<=1?'disabled':''}>−</button><span class="guest-count">${bk.adults}</span><button class="guest-btn" onclick="chg('adults',1)">+</button></div></div><div class="guest-row"><div><div class="guest-label">Children</div><div class="guest-sub">Ages 2–12</div></div><div class="guest-controls"><button class="guest-btn" onclick="chg('children',-1)" ${bk.children<=0?'disabled':''}>−</button><span class="guest-count">${bk.children}</span><button class="guest-btn" onclick="chg('children',1)">+</button></div></div><div class="guest-row"><div><div class="guest-label">Infants</div><div class="guest-sub">Under 2</div></div><div class="guest-controls"><button class="guest-btn" onclick="chg('infants',-1)" ${bk.infants<=0?'disabled':''}>−</button><span class="guest-count">${bk.infants}</span><button class="guest-btn" onclick="chg('infants',1)">+</button></div></div></div>`;
+}
+function chg(type,delta){bk[type]=Math.max(type==='adults'?1:0,bk[type]+delta);let s=bk.adults+' adult'+(bk.adults!==1?'s':'');if(bk.children)s+=', '+bk.children+' child'+(bk.children!==1?'ren':'');if(bk.infants)s+=', '+bk.infants+' infant'+(bk.infants!==1?'s':'');updateField('guests',s);document.getElementById('drawer-inner').innerHTML=buildGuestHTML();}
+function buildRoomHTML(){return `<div><div class="drawer-section-label" style="margin-bottom:1.2rem;">Select room type</div><div class="drawer-rooms">${ROOMS_LIST.map(r=>`<div class="room-opt ${bk.room===r.id?'selected':''}" onclick="pickRoom('${r.id}','${r.name}')"><span class="room-opt-tick">✓</span><div class="room-opt-name">${r.name}</div><div class="room-opt-sub">${r.sub}</div></div>`).join('')}</div></div>`;}
+function pickRoom(id,name){bk.room=id;updateField('room',name);document.getElementById('drawer-inner').innerHTML=buildRoomHTML();}
+function clearDates(){bk.arrDate=null;bk.depDate=null;updateField('arrival','Select date',false);updateField('departure','Select date',false);document.getElementById('drawer-inner').innerHTML=buildCalHTML();}
+function updateField(id,text,filled=true){const el=document.getElementById('fv-'+id);el.textContent=text;el.classList.toggle('filled',filled);}
+
+// ── BOOKING MODAL ──
+const ROOM_DATA=[
+  {id:'bungalow',name:'Mekong View Bungalow',italic:'Mekong View',rest:'Bungalow',specs:'River view · King bed · Private terrace',desc:'Wake to panoramic views of the Mekong from your private terrace. Crafted from local timber with an open-air feel.',price:180,img:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&q=80'},
+  {id:'maisak',name:'Suite Mai Sak',italic:'Suite',rest:'Mai Sak',specs:'2 private terraces · Living room · Panoramic',desc:'Elegance meets Mekong vistas. A bedroom, separate living room, two private balconies, and dressing area.',price:280,img:'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&q=80'},
+  {id:'banlao',name:'Ban Lao Suite',italic:'Ban Lao',rest:'Suite',specs:'Heritage design · Garden · Private terrace',desc:'Cultural sanctuary where heritage and serenity harmonise. Traditional Lao architecture meets modern comfort.',price:240,img:'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=400&q=80'},
+  {id:'residence',name:'The Residence',italic:'The',rest:'Residence',specs:'Private villa · 2 bedrooms · Full panorama',desc:'The ultimate in privacy. A private villa with two bedrooms and stunning panoramic views over the Mekong.',price:420,img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80'},
+];
+const modal={step:1,pickedRoom:null,nights:0,guestDetails:{},paymentDetails:{}};
+function openModal(){
+  closeDrawer();
+  const nights=bk.arrDate&&bk.depDate?Math.round((bk.depDate-bk.arrDate)/86400000):3;
+  modal.nights=Math.max(1,nights);modal.step=1;modal.pickedRoom=null;
+  document.getElementById('modal-steps').style.display='flex';
+  document.getElementById('modal-overlay').classList.add('open');
+  renderModalStep();document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');document.body.style.overflow='';}
+function handleOverlayClick(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
+function setStep(n){modal.step=n;[1,2,3,4].forEach(i=>{const el=document.getElementById('step-'+i);el.classList.remove('active','done');if(i<n)el.classList.add('done');if(i===n)el.classList.add('active');});}
+function renderModalStep(){
+  setStep(modal.step);
+  const body=document.getElementById('modal-body'),footer=document.getElementById('modal-footer'),back=document.getElementById('btn-back'),next=document.getElementById('btn-next'),summary=document.getElementById('footer-summary'),title=document.getElementById('modal-title');
+  back.style.visibility=modal.step===1?'hidden':'visible';
+  footer.style.display=modal.step===4?'none':'flex';
+  if(modal.step===1){
+    title.innerHTML='Select your <em>room</em>';next.textContent='Continue →';
+    const arrTxt=bk.arrDate?fmt(bk.arrDate):'Flexible',depTxt=bk.depDate?fmt(bk.depDate):'Flexible';
+    summary.innerHTML=`${arrTxt} &nbsp;→&nbsp; ${depTxt} &nbsp;·&nbsp; ${bk.adults} adult${bk.adults!==1?'s':''}`;
+    body.innerHTML=`<div class="room-cards">${ROOM_DATA.map(r=>`<div class="room-card-row ${modal.pickedRoom===r.id?'picked':''}" onclick="pickModalRoom('${r.id}')"><div class="room-card-img-m" style="background-image:url('${r.img}')"></div><div class="room-card-info"><div class="room-card-name"><em>${r.italic}</em> ${r.rest}</div><div class="room-card-specs">${r.specs}</div><div class="room-card-desc">${r.desc}</div></div><div class="room-card-price"><div class="price-amount">$${r.price}</div><div class="price-label">per night</div><div class="price-total">$${r.price*modal.nights} total</div><button class="room-pick-btn">${modal.pickedRoom===r.id?'Selected ✓':'Select'}</button></div></div>`).join('')}</div>`;
+  }
+  else if(modal.step===2){
+    title.innerHTML='Your <em>details</em>';next.textContent='Continue to payment →';
+    const r=ROOM_DATA.find(x=>x.id===modal.pickedRoom);
+    summary.innerHTML=`${r.name} &nbsp;·&nbsp; ${modal.nights} night${modal.nights!==1?'s':''} &nbsp;·&nbsp; <strong>$${r.price*modal.nights}</strong>`;
+    body.innerHTML=`<div class="form-section-label">Guest information</div><div class="form-grid"><div class="form-field"><label>First name *</label><input type="text" id="f-first" placeholder="First name" value="${modal.guestDetails.first||''}"/></div><div class="form-field"><label>Last name *</label><input type="text" id="f-last" placeholder="Last name" value="${modal.guestDetails.last||''}"/></div><div class="form-field"><label>Email *</label><input type="email" id="f-email" placeholder="your@email.com" value="${modal.guestDetails.email||''}"/></div><div class="form-field"><label>Phone</label><input type="tel" id="f-phone" placeholder="+1 234 567 890" value="${modal.guestDetails.phone||''}"/></div><div class="form-field"><label>Nationality</label><input type="text" id="f-nationality" placeholder="Country" value="${modal.guestDetails.nationality||''}"/></div><div class="form-field"><label>Estimated arrival time</label><select id="f-arrival-time"><option>Select time</option>${['Before 12:00','12:00–14:00','14:00–16:00','16:00–18:00','18:00–20:00','After 20:00'].map(t=>`<option ${modal.guestDetails.arrivalTime===t?'selected':''}>${t}</option>`).join('')}</select></div><div class="form-field full"><label>Special requests</label><textarea id="f-requests" placeholder="Dietary requirements, celebrations, accessibility...">${modal.guestDetails.requests||''}</textarea></div></div>`;
+  }
+  else if(modal.step===3){
+    title.innerHTML='Payment <em>details</em>';next.textContent='Confirm & pay →';
+    const r=ROOM_DATA.find(x=>x.id===modal.pickedRoom),total=r.price*modal.nights,tax=Math.round(total*0.1);
+    summary.innerHTML=`Total: <strong>$${total+tax}</strong>`;
+    body.innerHTML=`<div class="payment-layout"><div><div class="form-section-label">Card details</div><div class="card-icons"><div class="card-icon">VISA</div><div class="card-icon">MC</div><div class="card-icon">AMEX</div></div><div class="form-grid"><div class="form-field full"><label>Cardholder name *</label><input type="text" id="p-name" placeholder="Name on card" value="${modal.paymentDetails.name||''}"/></div><div class="form-field full"><label>Card number *</label><input type="text" id="p-card" placeholder="1234 5678 9012 3456" maxlength="19" value="${modal.paymentDetails.card||''}" oninput="formatCard(this)"/></div><div class="form-field"><label>Expiry *</label><input type="text" id="p-expiry" placeholder="MM / YY" maxlength="7" value="${modal.paymentDetails.expiry||''}" oninput="formatExpiry(this)"/></div><div class="form-field"><label>CVV *</label><input type="text" id="p-cvv" placeholder="123" maxlength="4" value="${modal.paymentDetails.cvv||''}"/></div></div><div class="secure-note">256-bit SSL encrypted · Your data is secure</div></div><div class="order-summary"><div class="summary-title">Order summary</div><div class="summary-row"><span class="summary-label">${r.name}</span></div><div class="summary-row"><span class="summary-label">Arrival</span><span>${bk.arrDate?fmt(bk.arrDate):'—'}</span></div><div class="summary-row"><span class="summary-label">Departure</span><span>${bk.depDate?fmt(bk.depDate):'—'}</span></div><div class="summary-row"><span class="summary-label">Guests</span><span>${bk.adults} adult${bk.adults!==1?'s':''}</span></div><div class="summary-row"><span class="summary-label">${modal.nights} night${modal.nights!==1?'s':''} × $${r.price}</span><span>$${total}</span></div><div class="summary-row"><span class="summary-label">Taxes (10%)</span><span>$${tax}</span></div><div class="summary-row total"><span>Total</span><span>$${total+tax}</span></div></div></div>`;
+  }
+  else if(modal.step===4){
+    title.innerHTML='Booking <em>confirmed</em>';
+    document.getElementById('modal-steps').style.display='none';
+    const r=ROOM_DATA.find(x=>x.id===modal.pickedRoom),ref='LF'+Math.random().toString(36).substr(2,6).toUpperCase();
+    body.innerHTML=`<div class="confirm-wrap"><div class="confirm-icon">✓</div><h2 class="confirm-title">Thank you, <em>${modal.guestDetails.first||'dear guest'}</em></h2><p class="confirm-sub">Your reservation at La Folie Lodge is confirmed. A confirmation will be sent to <strong>${modal.guestDetails.email||'your email'}</strong> shortly.</p><div class="confirm-details"><div class="confirm-detail"><div class="confirm-detail-label">Reference</div><div class="confirm-detail-val">${ref}</div></div><div class="confirm-detail"><div class="confirm-detail-label">Room</div><div class="confirm-detail-val">${r.name}</div></div><div class="confirm-detail"><div class="confirm-detail-label">Arrival</div><div class="confirm-detail-val">${bk.arrDate?fmt(bk.arrDate):'—'}</div></div><div class="confirm-detail"><div class="confirm-detail-label">Departure</div><div class="confirm-detail-val">${bk.depDate?fmt(bk.depDate):'—'}</div></div></div><button class="btn-next" onclick="closeModal()">Close</button></div>`;
+  }
+}
+function pickModalRoom(id){modal.pickedRoom=id;renderModalStep();}
+function modalNext(){
+  if(modal.step===1&&!modal.pickedRoom){alert('Please select a room.');return;}
+  if(modal.step===2){const first=document.getElementById('f-first')?.value.trim(),last=document.getElementById('f-last')?.value.trim(),email=document.getElementById('f-email')?.value.trim();if(!first||!last||!email){alert('Please fill in your name and email.');return;}modal.guestDetails={first,last,email,phone:document.getElementById('f-phone')?.value,nationality:document.getElementById('f-nationality')?.value,arrivalTime:document.getElementById('f-arrival-time')?.value,requests:document.getElementById('f-requests')?.value};}
+  if(modal.step===3){const name=document.getElementById('p-name')?.value.trim(),card=document.getElementById('p-card')?.value.trim(),expiry=document.getElementById('p-expiry')?.value.trim(),cvv=document.getElementById('p-cvv')?.value.trim();if(!name||!card||!expiry||!cvv){alert('Please fill in all payment details.');return;}modal.paymentDetails={name,card,expiry,cvv};}
+  if(modal.step<4){modal.step++;renderModalStep();document.getElementById('modal').scrollTop=0;}
+}
+function modalBack(){if(modal.step>1){modal.step--;renderModalStep();document.getElementById('modal').scrollTop=0;}}
+function formatCard(input){let v=input.value.replace(/\D/g,'').substring(0,16);input.value=v.replace(/(.{4})/g,'$1 ').trim();}
+function formatExpiry(input){let v=input.value.replace(/\D/g,'').substring(0,4);if(v.length>=2)v=v.substring(0,2)+' / '+v.substring(2);input.value=v;}
+function showDay(n){document.querySelectorAll('.day-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.day-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');document.getElementById('day-'+n).classList.add('active');}
+</script>
+</body>
+</html>
